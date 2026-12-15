@@ -620,11 +620,8 @@ export default function App() {
           <div className="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <div className="text-xs font-medium text-[#E5AF37] uppercase tracking-wide">
+                <h2 className="text-xs font-semibold text-[#E5AF37] uppercase tracking-wide">
                   Đặt đóng theo kích thước thực tế
-                </div>
-                <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-tight">
-                  Cần điều chỉnh kích thước vừa hốc tường?
                 </h2>
                 <p className="mt-3 text-sm text-[#C4C8CE] leading-relaxed">
                   Gửi nhu cầu hoặc gọi trực tiếp kỹ thuật viên {BRAND_INFO.name} để tư vấn phương

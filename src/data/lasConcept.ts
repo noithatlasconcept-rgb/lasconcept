@@ -342,9 +342,9 @@ export const CRAFTSMANSHIP_PILLARS = [
   },
   {
     number: '03',
-    title: 'Gia công CNC & dán cạnh kín khít',
+    title: 'Gia công CNC & dán cạnh keo PUR',
     description:
-      'Cắt chính xác từng milimét tại xưởng, dán nẹp PVC đồng màu ôm sát mép gỗ giúp tăng độ bền và thẩm mỹ.',
+      'Cắt chính xác từng milimét tại xưởng, dán cạnh keo PUR chống thấm nước đồng màu ôm sát mép gỗ giúp tăng độ bền và thẩm mỹ.',
   },
   {
     number: '04',
