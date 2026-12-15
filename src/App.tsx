@@ -5,6 +5,7 @@ import {
   CATEGORIES,
   CRAFTSMANSHIP_PILLARS,
   formatVnd,
+  getProductImageForFinish,
   HERO_IMAGE,
   PRODUCTS,
   ROOM_COMBOS,
@@ -102,7 +103,7 @@ export default function App() {
           subtitle: `${finish.name} · ${product.dimensions}`,
           price: product.price,
           quantity,
-          image: product.image,
+          image: getProductImageForFinish(product, finish),
         },
       ];
     });
@@ -216,7 +217,7 @@ export default function App() {
         {/* Section 1: Architectural Split Hero on Dark Charcoal (#1E2023) */}
         <section className="bg-[#1E2023] text-white">
           <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10 pb-14 sm:pt-14 sm:pb-18">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5 flex flex-col justify-center py-2">
                 <div className="text-xs font-medium text-[#E5AF37] tracking-wide">
                   {BRAND_INFO.name} · {BRAND_INFO.slogan}
@@ -253,7 +254,7 @@ export default function App() {
               </div>
 
               <div className="lg:col-span-7">
-                <div className="h-full min-h-[300px] sm:min-h-[420px] rounded-2xl overflow-hidden bg-[#272A2E] border border-[#35393F] shadow-xl">
+                <div className="w-full aspect-video rounded-2xl overflow-hidden bg-[#272A2E] border border-[#35393F] shadow-xl">
                   <ResilientImage
                     src={HERO_IMAGE}
                     alt="Không gian phòng ngủ tối giản với tủ áo, giường ngủ và tab đầu giường gỗ công nghiệp LAS Concept"
@@ -405,10 +406,10 @@ export default function App() {
                         className="block w-full aspect-[4/3] bg-[#F4F5F6] overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-[#D49617]"
                       >
                         <ResilientImage
-                          src={product.image}
-                          alt={product.imageAlt}
+                          src={getProductImageForFinish(product, finish)}
+                          alt={`${product.name} — màu ${finish.name}`}
                           fallbackLabel={product.name}
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                          className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
                         />
                       </button>
 
@@ -437,7 +438,7 @@ export default function App() {
                           </div>
                         </div>
 
-                        <div className="pt-3.5 border-t border-[#ECEEF1] space-y-3.5">
+                        <div className="pt-3.5 border-t border-[#ECEEF1] space-y-3">
                           <div className="flex items-center justify-between gap-3">
                             <span className="font-mono text-[15px] font-semibold tabular-nums text-[#1E2023]">
                               {formatVnd(product.price)}
@@ -455,9 +456,10 @@ export default function App() {
                                       setCardFinishes((prev) => ({ ...prev, [product.id]: f }))
                                     }
                                     aria-label={`Chọn màu ${f.name} cho ${product.name}`}
+                                    aria-pressed={selected}
                                     title={f.name}
                                     className={`w-5 h-5 rounded-full transition-transform ${
-                                      selected ? 'ring-1 ring-offset-2 ring-[#D49617]' : ''
+                                      selected ? 'ring-1 ring-offset-2 ring-[#D49617] scale-105' : 'hover:scale-105'
                                     }`}
                                     style={{
                                       backgroundColor: f.hex,
@@ -467,6 +469,11 @@ export default function App() {
                                 );
                               })}
                             </div>
+                          </div>
+
+                          <div className="text-[11px] text-[#666C74]">
+                            Màu đang chọn:{' '}
+                            <span className="font-medium text-[#1E2023]">{finish.name}</span>
                           </div>
 
                           <div className="flex items-center gap-2">
@@ -864,6 +871,10 @@ export default function App() {
       {/* Modals & Drawers */}
       <ProductDetailModal
         product={activeProduct}
+        initialFinish={activeProduct ? getProductFinish(activeProduct) : undefined}
+        onFinishChange={(productId, finish) =>
+          setCardFinishes((prev) => ({ ...prev, [productId]: finish }))
+        }
         onClose={() => setActiveProduct(null)}
         onAddToCart={handleAddProduct}
       />

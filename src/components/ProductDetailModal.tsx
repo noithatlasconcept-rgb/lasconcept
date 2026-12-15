@@ -1,16 +1,25 @@
 import { useEffect, useState } from 'react';
 import { Check, Minus, Plus, X } from 'lucide-react';
-import { formatVnd, type ProductItem, type WoodFinish } from '../data/lasConcept';
+import {
+  formatVnd,
+  getProductImageForFinish,
+  type ProductItem,
+  type WoodFinish,
+} from '../data/lasConcept';
 import { ResilientImage } from './ResilientImage';
 
 interface ProductDetailModalProps {
   product: ProductItem | null;
+  initialFinish?: WoodFinish;
+  onFinishChange?: (productId: string, finish: WoodFinish) => void;
   onClose: () => void;
   onAddToCart: (product: ProductItem, finish: WoodFinish, quantity: number) => void;
 }
 
 export function ProductDetailModal({
   product,
+  initialFinish,
+  onFinishChange,
   onClose,
   onAddToCart,
 }: ProductDetailModalProps) {
@@ -19,9 +28,16 @@ export function ProductDetailModal({
 
   useEffect(() => {
     if (product) {
-      setSelectedFinish(product.finishes[0]);
+      setSelectedFinish(initialFinish ?? product.finishes[0]);
       setQuantity(1);
+      // Preload all finish variant photos for instant color switching
+      Object.values(product.finishImages).forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
     }
+    // Only reset selection & quantity when opening a different product
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product]);
 
   useEffect(() => {
@@ -35,7 +51,13 @@ export function ProductDetailModal({
 
   if (!product) return null;
 
-  const activeFinish = selectedFinish ?? product.finishes[0];
+  const activeFinish = selectedFinish ?? initialFinish ?? product.finishes[0];
+  const activeImageSrc = getProductImageForFinish(product, activeFinish);
+
+  const handleSelectFinish = (finish: WoodFinish) => {
+    setSelectedFinish(finish);
+    onFinishChange?.(product.id, finish);
+  };
 
   const handleConfirm = () => {
     onAddToCart(product, activeFinish, quantity);
@@ -51,7 +73,7 @@ export function ProductDetailModal({
       aria-labelledby="pdp-modal-title"
     >
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white border border-[#E2E4E8] rounded-xl shadow-2xl"
+        className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white border border-[#E2E4E8] rounded-xl shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -64,20 +86,66 @@ export function ProductDetailModal({
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-          {/* Left: Product photography */}
-          <div className="md:col-span-6 bg-[#F4F5F6] flex items-center justify-center">
-            <ResilientImage
-              src={product.image}
-              alt={product.imageAlt}
-              fallbackLabel={product.name}
-              className="w-full h-full min-h-[280px] object-cover"
-            />
+          {/* Left: Full-visibility uncropped product stage */}
+          <div className="md:col-span-7 bg-[#F4F5F6] p-5 sm:p-7 flex flex-col items-center justify-center gap-4 border-b md:border-b-0 md:border-r border-[#ECEEF1]">
+            <div className="w-full rounded-xl overflow-hidden bg-white border border-[#E2E4E8] shadow-xs flex items-center justify-center">
+              <ResilientImage
+                src={activeImageSrc}
+                alt={`${product.name} — màu ${activeFinish.name}`}
+                fallbackLabel={product.name}
+                className="w-full h-auto max-h-[480px] object-contain block"
+              />
+            </div>
+
+            {/* Active finish indicator + quick preview switcher */}
+            <div className="w-full flex flex-wrap items-center justify-between gap-3 px-1">
+              <div className="flex items-center gap-2 text-xs text-[#4E535A]">
+                <span
+                  className="w-3.5 h-3.5 rounded-full shrink-0"
+                  style={{
+                    backgroundColor: activeFinish.hex,
+                    border: `1px solid ${activeFinish.borderHex}`,
+                  }}
+                />
+                <span>
+                  Màu đang xem:{' '}
+                  <strong className="font-semibold text-[#1E2023]">{activeFinish.name}</strong>
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {product.finishes.map((finish) => {
+                  const selected = finish.id === activeFinish.id;
+                  const thumbSrc = getProductImageForFinish(product, finish);
+                  return (
+                    <button
+                      key={finish.id}
+                      type="button"
+                      onClick={() => handleSelectFinish(finish)}
+                      aria-label={`Xem ảnh màu ${finish.name}`}
+                      title={finish.name}
+                      className={`w-14 h-10 rounded-md overflow-hidden border transition-all ${
+                        selected
+                          ? 'border-[#D49617] ring-2 ring-[#D49617]/35'
+                          : 'border-[#D8DCE2] opacity-75 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={thumbSrc}
+                        alt={finish.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           {/* Right: Contiguous purchase module */}
-          <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="md:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-6">
             <div>
-              <div className="flex items-center gap-2 text-xs text-[#666C74]">
+              <div className="flex items-center gap-2 text-xs text-[#666C74] pr-10">
                 <span className="font-semibold text-[#8F6300]">{product.category}</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-mono tabular-nums">{product.sku}</span>
@@ -130,7 +198,7 @@ export function ProductDetailModal({
               <div className="mt-5 pt-5 border-t border-[#ECEEF1]">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium text-[#1E2023]">Màu bề mặt Melamine</span>
-                  <span className="text-[#666C74]">{activeFinish.name}</span>
+                  <span className="font-medium text-[#8F6300]">{activeFinish.name}</span>
                 </div>
                 <div className="mt-2.5 flex items-center gap-2.5">
                   {product.finishes.map((finish) => {
@@ -139,8 +207,9 @@ export function ProductDetailModal({
                       <button
                         key={finish.id}
                         type="button"
-                        onClick={() => setSelectedFinish(finish)}
+                        onClick={() => handleSelectFinish(finish)}
                         aria-label={`Chọn màu ${finish.name}`}
+                        aria-pressed={selected}
                         title={finish.name}
                         className={`w-8 h-8 rounded-full transition-transform ${
                           selected
@@ -185,7 +254,7 @@ export function ProductDetailModal({
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="flex-1 h-11 px-5 text-sm font-semibold text-[#181A1C] bg-[#D49617] rounded-lg hover:bg-[#E2A624] transition-colors whitespace-nowrap"
+                className="flex-1 h-11 px-4 text-sm font-semibold text-[#181A1C] bg-[#D49617] rounded-lg hover:bg-[#E2A624] transition-colors whitespace-nowrap"
               >
                 Thêm vào giỏ · {formatVnd(product.price * quantity)}
               </button>

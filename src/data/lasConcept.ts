@@ -1,9 +1,21 @@
 import heroLasImg from '../assets/images/hero_las_concept_1797316951435.jpg';
 import tuAoImg from '../assets/images/product_tu_ao_1797316949577.jpg';
+import tuAoSolisOakImg from '../assets/images/tu_ao_solis_oak_1797325388430.jpg';
+import tuAoSolisWalnutImg from '../assets/images/tu_ao_solis_walnut_1797325389307.jpg';
 import tuGiayImg from '../assets/images/product_tu_giay_1797316951307.jpg';
+import tuGiayLinoOakImg from '../assets/images/tu_giay_lino_oak_1797325393444.jpg';
+import tuGiayLinoStoneImg from '../assets/images/tu_giay_lino_stone_1797325392192.jpg';
 import giuongNguImg from '../assets/images/product_giuong_ngu_1797316951630.jpg';
+import giuongNordWalnutImg from '../assets/images/giuong_nord_walnut_1797325390757.jpg';
+import giuongNordWhiteOakImg from '../assets/images/giuong_nord_white_oak_1797325388432.jpg';
 import tabDauGiuongImg from '../assets/images/product_tab_dau_giuong_1797316953783.jpg';
+import tabKansoOakImg from '../assets/images/tab_kanso_oak_1797325456007.jpg';
+import tabKansoWalnutImg from '../assets/images/tab_kanso_walnut_1797325456908.jpg';
 import tuTiviImg from '../assets/images/product_tu_tivi_1797316954169.jpg';
+import tuTiviVaroWhiteOakImg from '../assets/images/tu_tivi_varo_white_oak_1797325457788.jpg';
+import tuTiviVaroWalnutImg from '../assets/images/tu_tivi_varo_walnut_1797325457679.jpg';
+import tuAoVeraWhiteOakImg from '../assets/images/tu_ao_vera_white_oak_1797325459661.jpg';
+import tuAoVeraWalnutImg from '../assets/images/tu_ao_vera_walnut_1797325459504.jpg';
 
 export type ProductCategory =
   | 'Tủ áo'
@@ -32,6 +44,7 @@ export interface ProductItem {
   summary: string;
   details: string[];
   image: string;
+  finishImages: Record<string, string>;
   imageAlt: string;
   tag?: string;
   finishes: WoodFinish[];
@@ -133,6 +146,11 @@ export const PRODUCTS: ProductItem[] = [
       'Dán cạnh nẹp PVC đồng màu bằng máy tự động không đường line',
     ],
     image: tuAoImg,
+    finishImages: {
+      'oak-white': tuAoImg,
+      oak: tuAoSolisOakImg,
+      walnut: tuAoSolisWalnutImg,
+    },
     imageAlt: 'Tủ áo 4 cánh gỗ công nghiệp LAS Concept Solis 180 phối sồi sáng và trắng mờ',
     tag: 'Bán chạy',
     finishes: [WOOD_FINISHES.oakWhite, WOOD_FINISHES.oak, WOOD_FINISHES.walnut],
@@ -155,6 +173,11 @@ export const PRODUCTS: ProductItem[] = [
       'Góc cạnh bo nhẹ an toàn khi di chuyển trong phòng',
     ],
     image: giuongNguImg,
+    finishImages: {
+      oak: giuongNguImg,
+      walnut: giuongNordWalnutImg,
+      'oak-white': giuongNordWhiteOakImg,
+    },
     imageAlt: 'Giường ngủ gỗ công nghiệp tối giản LAS Concept Nord 160 có ngăn kéo gầm',
     tag: 'Phổ biến',
     finishes: [WOOD_FINISHES.oak, WOOD_FINISHES.walnut, WOOD_FINISHES.oakWhite],
@@ -177,6 +200,11 @@ export const PRODUCTS: ProductItem[] = [
       'Bề mặt chống bám bẩn, lau sạch nhanh bằng khăn ẩm',
     ],
     image: tuGiayImg,
+    finishImages: {
+      'oak-white': tuGiayImg,
+      oak: tuGiayLinoOakImg,
+      stone: tuGiayLinoStoneImg,
+    },
     imageAlt: 'Tủ giày gỗ công nghiệp 4 cánh LAS Concept Lino 80 phong cách tối giản',
     tag: 'Sẵn hàng',
     finishes: [WOOD_FINISHES.oakWhite, WOOD_FINISHES.oak, WOOD_FINISHES.stone],
@@ -199,6 +227,11 @@ export const PRODUCTS: ProductItem[] = [
       'Khung viền vát tinh tế, chịu lực tốt cho đèn ngủ và phụ kiện',
     ],
     image: tabDauGiuongImg,
+    finishImages: {
+      'oak-white': tabDauGiuongImg,
+      oak: tabKansoOakImg,
+      walnut: tabKansoWalnutImg,
+    },
     imageAlt: 'Tab đầu giường 2 ngăn kéo gỗ công nghiệp LAS Concept Kanso 45',
     tag: 'Sẵn hàng',
     finishes: [WOOD_FINISHES.oakWhite, WOOD_FINISHES.oak, WOOD_FINISHES.walnut],
@@ -221,6 +254,11 @@ export const PRODUCTS: ProductItem[] = [
       'Đế chân bệ nguyên khối vững chắc, không bám bụi dưới gầm',
     ],
     image: tuTiviImg,
+    finishImages: {
+      stone: tuTiviImg,
+      'oak-white': tuTiviVaroWhiteOakImg,
+      walnut: tuTiviVaroWalnutImg,
+    },
     imageAlt: 'Tủ tivi đặt sàn gỗ công nghiệp LAS Concept Varo 180 phối sồi và xám đá',
     finishes: [WOOD_FINISHES.stone, WOOD_FINISHES.oakWhite, WOOD_FINISHES.walnut],
   },
@@ -242,6 +280,11 @@ export const PRODUCTS: ProductItem[] = [
       'Tùy chọn thêm ngăn kéo khóa hoặc đợt chia theo nhu cầu',
     ],
     image: heroLasImg,
+    finishImages: {
+      oak: heroLasImg,
+      'oak-white': tuAoVeraWhiteOakImg,
+      walnut: tuAoVeraWalnutImg,
+    },
     imageAlt: 'Tủ áo kịch trần 5 cánh gỗ công nghiệp LAS Concept Vera 200 trong phòng ngủ tối giản',
     tag: 'Đo theo phòng',
     finishes: [WOOD_FINISHES.oak, WOOD_FINISHES.oakWhite, WOOD_FINISHES.walnut],
@@ -313,4 +356,11 @@ export const CRAFTSMANSHIP_PILLARS = [
 
 export function formatVnd(amount: number): string {
   return `${new Intl.NumberFormat('vi-VN').format(amount)} ₫`;
+}
+
+export function getProductImageForFinish(product: ProductItem, finish?: WoodFinish | null): string {
+  if (finish && product.finishImages[finish.id]) {
+    return product.finishImages[finish.id];
+  }
+  return product.image;
 }
