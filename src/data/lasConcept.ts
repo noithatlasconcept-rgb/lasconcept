@@ -16,6 +16,9 @@ import tuTiviVaroWhiteOakImg from '../assets/images/tu_tivi_varo_white_oak_17973
 import tuTiviVaroWalnutImg from '../assets/images/tu_tivi_varo_walnut_1797325457679.jpg';
 import tuAoVeraWhiteOakImg from '../assets/images/tu_ao_vera_white_oak_1797325459661.jpg';
 import tuAoVeraWalnutImg from '../assets/images/tu_ao_vera_walnut_1797325459504.jpg';
+import comboMoodboardBedroomImg from '../assets/images/combo_moodboard_bedroom_1797326673092.jpg';
+import comboMoodboardLivingImg from '../assets/images/combo_moodboard_living_1797326678475.jpg';
+import comboMoodboardApartmentImg from '../assets/images/combo_moodboard_apartment_1797326673828.jpg';
 
 export type ProductCategory =
   | 'Tủ áo'
@@ -58,6 +61,8 @@ export interface RoomCombo {
   originalPrice: number;
   bundlePrice: number;
   leadTime: string;
+  image: string;
+  imageAlt: string;
 }
 
 export const HERO_IMAGE = heroLasImg;
@@ -300,6 +305,9 @@ export const ROOM_COMBOS: RoomCombo[] = [
     originalPrice: 14350000,
     bundlePrice: 13450000,
     leadTime: 'Lắp đặt trọn gói 3–5 ngày',
+    image: comboMoodboardBedroomImg,
+    imageAlt:
+      'Moodboard phối cảnh Combo Phòng Ngủ Cơ Bản LAS Concept gồm giường Nord 160, tủ áo Solis 180, tab Kanso 45 và mẫu vật liệu gỗ sồi trắng mờ',
   },
   {
     id: 'combo-phong-khach-sanh',
@@ -309,6 +317,9 @@ export const ROOM_COMBOS: RoomCombo[] = [
     originalPrice: 6100000,
     bundlePrice: 5750000,
     leadTime: 'Giao lắp trong 3 ngày',
+    image: comboMoodboardLivingImg,
+    imageAlt:
+      'Moodboard phối cảnh Combo Phòng Khách & Sảnh LAS Concept gồm tủ tivi Varo 180, tủ giày Lino 80 và bảng vật liệu sồi phối xám đá',
   },
   {
     id: 'combo-can-ho-tron-goi',
@@ -324,6 +335,9 @@ export const ROOM_COMBOS: RoomCombo[] = [
     originalPrice: 19300000,
     bundlePrice: 17900000,
     leadTime: 'Miễn phí đo đạc & lắp đặt',
+    image: comboMoodboardApartmentImg,
+    imageAlt:
+      'Moodboard phối cảnh Combo Căn Hộ 1PN Đồng Bộ LAS Concept trọn bộ 5 sản phẩm nội thất gỗ công nghiệp cùng bảng vật liệu Melamine',
   },
 ];
 

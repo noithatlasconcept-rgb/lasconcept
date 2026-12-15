@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Check, MapPin, Phone, Search, ShoppingBag } from 'lucide-react';
+import { ArrowRight, Check, Expand, MapPin, Phone, Search, ShoppingBag, X } from 'lucide-react';
 import {
   BRAND_INFO,
   CATEGORIES,
@@ -31,6 +31,7 @@ export default function App() {
   const [sortBy, setSortBy] = useState<SortOption>('default');
   const [cardFinishes, setCardFinishes] = useState<Record<string, WoodFinish>>({});
   const [activeProduct, setActiveProduct] = useState<ProductItem | null>(null);
+  const [activeCombo, setActiveCombo] = useState<RoomCombo | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [zaloMenuOpen, setZaloMenuOpen] = useState(false);
   const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
@@ -51,6 +52,15 @@ export default function App() {
       // ignore storage quota errors
     }
   }, [cart]);
+
+  useEffect(() => {
+    if (!activeCombo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveCombo(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeCombo]);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -127,6 +137,7 @@ export default function App() {
           subtitle: combo.includes.join(' + '),
           price: combo.bundlePrice,
           quantity: 1,
+          image: combo.image,
         },
       ];
     });
@@ -525,52 +536,81 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-7">
               {ROOM_COMBOS.map((combo) => {
                 const savings = combo.originalPrice - combo.bundlePrice;
                 const justAdded = recentlyAddedId === combo.id;
                 return (
-                  <div
+                  <article
                     key={combo.id}
-                    className="bg-[#F9FAFB] border border-[#E2E4E8] rounded-xl p-6 flex flex-col justify-between gap-6"
+                    className="group bg-[#F9FAFB] border border-[#E2E4E8] rounded-xl overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md"
                   >
                     <div>
-                      <div className="text-xs text-[#666C74]">{combo.audience}</div>
-                      <h3 className="mt-1.5 text-lg font-semibold text-[#1E2023]">{combo.name}</h3>
-
-                      <div className="mt-4 flex items-baseline gap-2.5">
-                        <span className="font-mono text-2xl font-semibold tabular-nums text-[#1E2023]">
-                          {formatVnd(combo.bundlePrice)}
+                      {/* Architectural Moodboard Preview */}
+                      <button
+                        type="button"
+                        onClick={() => setActiveCombo(combo)}
+                        aria-label={`Xem lớn moodboard ${combo.name}`}
+                        className="relative block w-full aspect-[4/3] bg-[#F5F4F0] border-b border-[#E2E4E8] overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-[#D49617]"
+                      >
+                        <ResilientImage
+                          src={combo.image}
+                          alt={combo.imageAlt}
+                          fallbackLabel={combo.name}
+                          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                        <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1E2023]/85 text-white text-[11px] font-medium opacity-90 group-hover:opacity-100 group-hover:bg-[#1E2023] transition-opacity">
+                          <Expand className="w-3 h-3 text-[#E5AF37]" />
+                          <span>Xem moodboard</span>
                         </span>
-                        <span className="font-mono text-xs tabular-nums text-[#848B94] line-through">
-                          {formatVnd(combo.originalPrice)}
-                        </span>
-                      </div>
-                      <div className="mt-1.5 text-xs text-[#8F6300] font-semibold font-mono tabular-nums">
-                        Tiết kiệm {formatVnd(savings)} · {combo.leadTime}
-                      </div>
+                      </button>
 
-                      <ul className="mt-5 pt-5 border-t border-[#E2E4E8] space-y-2.5">
-                        {combo.includes.map((line) => (
-                          <li
-                            key={line}
-                            className="flex items-start gap-2 text-xs text-[#4E535A]"
-                          >
-                            <Check className="w-3.5 h-3.5 text-[#8F6300] shrink-0 mt-0.5" />
-                            <span>{line}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <div className="p-6 pb-0">
+                        <div className="text-xs text-[#666C74]">{combo.audience}</div>
+                        <button
+                          type="button"
+                          onClick={() => setActiveCombo(combo)}
+                          className="mt-1.5 text-left block w-full text-lg font-semibold text-[#1E2023] hover:underline underline-offset-4"
+                        >
+                          {combo.name}
+                        </button>
+
+                        <div className="mt-3.5 flex items-baseline gap-2.5">
+                          <span className="font-mono text-2xl font-semibold tabular-nums text-[#1E2023]">
+                            {formatVnd(combo.bundlePrice)}
+                          </span>
+                          <span className="font-mono text-xs tabular-nums text-[#848B94] line-through">
+                            {formatVnd(combo.originalPrice)}
+                          </span>
+                        </div>
+                        <div className="mt-1.5 text-xs text-[#8F6300] font-semibold font-mono tabular-nums">
+                          Tiết kiệm {formatVnd(savings)} · {combo.leadTime}
+                        </div>
+
+                        <ul className="mt-5 pt-5 border-t border-[#E2E4E8] space-y-2">
+                          {combo.includes.map((line) => (
+                            <li
+                              key={line}
+                              className="flex items-start gap-2 text-xs text-[#4E535A]"
+                            >
+                              <Check className="w-3.5 h-3.5 text-[#8F6300] shrink-0 mt-0.5" />
+                              <span>{line}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleAddCombo(combo)}
-                      className="w-full py-2.5 text-xs font-semibold text-[#1E2023] bg-white border border-[#D8DCE2] rounded-lg hover:bg-[#1E2023] hover:text-[#E5AF37] hover:border-[#1E2023] transition-colors whitespace-nowrap"
-                    >
-                      {justAdded ? 'Đã thêm combo vào giỏ' : 'Chọn combo này'}
-                    </button>
-                  </div>
+                    <div className="p-6 pt-6">
+                      <button
+                        type="button"
+                        onClick={() => handleAddCombo(combo)}
+                        className="w-full py-2.5 text-xs font-semibold text-[#1E2023] bg-white border border-[#D8DCE2] rounded-lg hover:bg-[#1E2023] hover:text-[#E5AF37] hover:border-[#1E2023] transition-colors whitespace-nowrap"
+                      >
+                        {justAdded ? 'Đã thêm combo vào giỏ' : 'Chọn combo này'}
+                      </button>
+                    </div>
+                  </article>
                 );
               })}
             </div>
@@ -818,7 +858,7 @@ export default function App() {
       </footer>
 
       {/* Floating Quick-Contact Dock (Facebook & Zalo) */}
-      {!cartOpen && !activeProduct && (
+      {!cartOpen && !activeProduct && !activeCombo && (
         <div className="fixed right-5 bottom-5 z-30 flex flex-col items-end gap-2.5">
           {zaloMenuOpen && (
             <div className="w-56 p-2 bg-[#1E2023] border border-[#363A40] rounded-xl shadow-xl space-y-1">
@@ -875,6 +915,106 @@ export default function App() {
         onClose={() => setActiveProduct(null)}
         onAddToCart={handleAddProduct}
       />
+
+      {/* Combo Moodboard Lightbox Modal */}
+      {activeCombo && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#141618]/70 backdrop-blur-xs"
+          onClick={() => setActiveCombo(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="combo-modal-title"
+        >
+          <div
+            className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white border border-[#E2E4E8] rounded-xl shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setActiveCombo(null)}
+              aria-label="Đóng xem moodboard combo"
+              className="absolute right-4 top-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-white/95 text-[#1E2023] border border-[#E2E4E8] hover:bg-[#F4F5F6] transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
+              <div className="md:col-span-7 bg-[#F5F4F0] p-5 sm:p-7 flex items-center justify-center border-b md:border-b-0 md:border-r border-[#ECEEF1]">
+                <div className="w-full rounded-xl overflow-hidden bg-white border border-[#E2E4E8] shadow-xs">
+                  <ResilientImage
+                    src={activeCombo.image}
+                    alt={activeCombo.imageAlt}
+                    fallbackLabel={activeCombo.name}
+                    className="w-full h-auto max-h-[500px] object-contain block"
+                  />
+                </div>
+              </div>
+
+              <div className="md:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="text-xs font-semibold text-[#8F6300] pr-10">
+                    Moodboard phối bộ · {activeCombo.audience}
+                  </div>
+                  <h2
+                    id="combo-modal-title"
+                    className="mt-2 font-serif-display text-2xl sm:text-3xl font-semibold text-[#1E2023] leading-tight"
+                  >
+                    {activeCombo.name}
+                  </h2>
+
+                  <div className="mt-4 flex items-baseline gap-2.5">
+                    <span className="font-mono text-2xl font-semibold tabular-nums text-[#1E2023]">
+                      {formatVnd(activeCombo.bundlePrice)}
+                    </span>
+                    <span className="font-mono text-xs tabular-nums text-[#848B94] line-through">
+                      {formatVnd(activeCombo.originalPrice)}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 text-xs font-semibold font-mono tabular-nums text-[#8F6300]">
+                    Tiết kiệm {formatVnd(activeCombo.originalPrice - activeCombo.bundlePrice)} ·{' '}
+                    {activeCombo.leadTime}
+                  </div>
+
+                  <p className="mt-4 text-xs text-[#4E535A] leading-relaxed">
+                    Toàn bộ các hạng mục trong combo được sản xuất từ cùng một lô ván MDF lõi xanh
+                    chống ẩm phủ Melamine giúp đồng nhất vân gỗ và màu sắc cho không gian.
+                  </p>
+
+                  <div className="mt-5 pt-5 border-t border-[#ECEEF1]">
+                    <div className="text-xs font-semibold text-[#1E2023]">
+                      Danh mục sản phẩm trong bộ
+                    </div>
+                    <ul className="mt-3 space-y-2">
+                      {activeCombo.includes.map((line) => (
+                        <li
+                          key={line}
+                          className="flex items-start gap-2 text-xs text-[#4E535A]"
+                        >
+                          <Check className="w-3.5 h-3.5 text-[#8F6300] shrink-0 mt-0.5" />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[#ECEEF1]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleAddCombo(activeCombo);
+                      setActiveCombo(null);
+                    }}
+                    className="w-full h-11 px-5 text-sm font-semibold text-[#181A1C] bg-[#D49617] rounded-lg hover:bg-[#E2A624] transition-colors whitespace-nowrap"
+                  >
+                    Chọn combo này · {formatVnd(activeCombo.bundlePrice)}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <CartDrawer
         open={cartOpen}
