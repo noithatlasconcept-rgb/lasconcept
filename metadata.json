@@ -1,0 +1,5 @@
+{
+  "name": "Replica Skill Workbench",
+  "description": "Interactive web workbench for The Replica Skill: eleven clean-room app cloning playbooks and six live engineering tools for feature parity, WCAG contrast, review mining, brand sweeps, store listing linting, and visual layout diffs.",
+  "requestFramePermissions": []
+}
