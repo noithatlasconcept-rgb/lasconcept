@@ -14,6 +14,7 @@ import {
   type WoodFinish,
 } from './data/lasConcept';
 import { BrandLogo } from './components/BrandLogo';
+import { FacebookIcon, ZaloIcon } from './components/SocialIcons';
 import { ResilientImage } from './components/ResilientImage';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer, type CartItem } from './components/CartDrawer';
@@ -30,6 +31,7 @@ export default function App() {
   const [cardFinishes, setCardFinishes] = useState<Record<string, WoodFinish>>({});
   const [activeProduct, setActiveProduct] = useState<ProductItem | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
+  const [zaloMenuOpen, setZaloMenuOpen] = useState(false);
   const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
 
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -623,26 +625,40 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Direct Hotlines */}
+              {/* Direct Hotlines & Zalo */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {BRAND_INFO.hotlines.map((contact) => (
-                  <a
+                  <div
                     key={contact.tel}
-                    href={`tel:${contact.tel}`}
-                    className="p-3.5 bg-[#272A2E] border border-[#363A40] rounded-xl hover:border-[#D49617] transition-colors flex items-center gap-3"
+                    className="p-3.5 bg-[#272A2E] border border-[#363A40] rounded-xl hover:border-[#D49617] transition-colors flex items-center justify-between gap-2"
                   >
-                    <span className="w-9 h-9 rounded-lg bg-[#1E2023] border border-[#3B3F46] flex items-center justify-center text-[#E5AF37] shrink-0">
-                      <Phone className="w-4 h-4" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-[11px] text-[#9DA3AB]">
-                        Hotline · {contact.name}
+                    <a
+                      href={`tel:${contact.tel}`}
+                      className="flex items-center gap-3 min-w-0 flex-1 group"
+                    >
+                      <span className="w-9 h-9 rounded-lg bg-[#1E2023] border border-[#3B3F46] flex items-center justify-center text-[#E5AF37] shrink-0">
+                        <Phone className="w-4 h-4" />
                       </span>
-                      <span className="block font-mono text-sm font-semibold tabular-nums text-white">
-                        {contact.phone}
+                      <span className="min-w-0">
+                        <span className="block text-[11px] text-[#9DA3AB]">
+                          Hotline · {contact.name}
+                        </span>
+                        <span className="block font-mono text-sm font-semibold tabular-nums text-white group-hover:text-[#E5AF37] transition-colors">
+                          {contact.phone}
+                        </span>
                       </span>
-                    </span>
-                  </a>
+                    </a>
+                    <a
+                      href={contact.zaloUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Nhắn Zalo ${contact.name} (${contact.phone})`}
+                      title={`Nhắn Zalo ${contact.name}`}
+                      className="w-9 h-9 rounded-lg bg-[#1E2023] border border-[#3B3F46] flex items-center justify-center text-[#C8CCD2] hover:text-[#E5AF37] hover:border-[#D49617] transition-colors shrink-0"
+                    >
+                      <ZaloIcon className="w-5 h-5" />
+                    </a>
+                  </div>
                 ))}
               </div>
 
@@ -663,6 +679,18 @@ export default function App() {
                 </div>
 
                 <div className="space-y-2.5 text-xs text-[#C4C8CE]">
+                  <div className="flex justify-between items-center gap-4">
+                    <span className="text-[#9DA3AB] shrink-0">Facebook</span>
+                    <a
+                      href={BRAND_INFO.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-white hover:text-[#E5AF37] hover:underline truncate"
+                    >
+                      <FacebookIcon className="w-3.5 h-3.5 text-[#E5AF37] shrink-0" />
+                      <span>{BRAND_INFO.facebookLabel}</span>
+                    </a>
+                  </div>
                   <div className="flex justify-between gap-4">
                     <span className="text-[#9DA3AB] shrink-0">Email tư vấn</span>
                     <a
@@ -699,23 +727,58 @@ export default function App() {
       <footer className="bg-[#181A1C] text-[#C4C8CE] border-t border-[#2B2E33]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-10 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-            <div className="md:col-span-5 space-y-2.5">
+            <div className="md:col-span-5 space-y-3">
               <BrandLogo variant="horizontal" size="md" />
               <p className="text-xs font-medium text-[#E5AF37]">{BRAND_INFO.slogan}</p>
+              <div className="pt-1 flex flex-wrap items-center gap-2.5">
+                <a
+                  href={BRAND_INFO.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook LAS Concept"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#272A2E] border border-[#363A40] text-xs text-[#C8CCD2] hover:text-[#E5AF37] hover:border-[#D49617] transition-colors"
+                >
+                  <FacebookIcon className="w-3.5 h-3.5" />
+                  <span>Facebook</span>
+                </a>
+                {BRAND_INFO.hotlines.map((contact) => (
+                  <a
+                    key={contact.tel}
+                    href={contact.zaloUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Zalo ${contact.name} (${contact.phone})`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#272A2E] border border-[#363A40] text-xs text-[#C8CCD2] hover:text-[#E5AF37] hover:border-[#D49617] transition-colors"
+                  >
+                    <ZaloIcon className="w-4 h-4" />
+                    <span>Zalo {contact.name}</span>
+                  </a>
+                ))}
+              </div>
             </div>
 
             <div className="md:col-span-4 space-y-2 text-xs text-[#C4C8CE]">
               <div className="font-semibold text-white">Xưởng sản xuất &amp; Liên hệ</div>
               <p className="text-[#9DA3AB] leading-relaxed">{BRAND_INFO.workshopAddress}</p>
-              <div className="pt-1 space-y-1">
+              <div className="pt-1 space-y-1.5">
                 {BRAND_INFO.hotlines.map((contact) => (
-                  <div key={contact.tel}>
-                    <span className="text-[#9DA3AB]">{contact.name}: </span>
+                  <div key={contact.tel} className="flex items-center gap-2">
+                    <span className="text-[#9DA3AB]">{contact.name}:</span>
                     <a
                       href={`tel:${contact.tel}`}
                       className="font-mono font-medium tabular-nums text-[#E5AF37] hover:underline"
                     >
                       {contact.phone}
+                    </a>
+                    <a
+                      href={contact.zaloUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Nhắn Zalo ${contact.name}`}
+                      title={`Nhắn Zalo ${contact.name}`}
+                      className="text-[#9DA3AB] hover:text-[#E5AF37] transition-colors"
+                    >
+                      <ZaloIcon className="w-4 h-4" />
                     </a>
                   </div>
                 ))}
@@ -749,6 +812,54 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Floating Quick-Contact Dock (Facebook & Zalo) */}
+      {!cartOpen && !activeProduct && (
+        <div className="fixed right-5 bottom-5 z-30 flex flex-col items-end gap-2.5">
+          {zaloMenuOpen && (
+            <div className="w-56 p-2 bg-[#1E2023] border border-[#363A40] rounded-xl shadow-xl space-y-1">
+              <div className="px-2.5 py-1 text-[11px] font-medium text-[#E5AF37]">
+                Nhắn Zalo tư vấn ngay
+              </div>
+              {BRAND_INFO.hotlines.map((contact) => (
+                <a
+                  key={contact.tel}
+                  href={contact.zaloUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setZaloMenuOpen(false)}
+                  className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs text-white hover:bg-[#272A2E] transition-colors"
+                >
+                  <span className="font-medium">{contact.name}</span>
+                  <span className="font-mono tabular-nums text-[#E5AF37]">{contact.phone}</span>
+                </a>
+              ))}
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setZaloMenuOpen((prev) => !prev)}
+            aria-label="Liên hệ Zalo LAS Concept"
+            aria-expanded={zaloMenuOpen}
+            title="Chat Zalo LAS Concept"
+            className="w-11 h-11 rounded-full bg-[#1E2023] text-[#E5AF37] border border-[#D49617]/70 shadow-lg hover:bg-[#D49617] hover:text-[#181A1C] transition-colors flex items-center justify-center"
+          >
+            <ZaloIcon className="w-6 h-6" />
+          </button>
+
+          <a
+            href={BRAND_INFO.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Fanpage Facebook LAS Concept"
+            title="Facebook LAS Concept"
+            className="w-11 h-11 rounded-full bg-[#1E2023] text-white border border-[#363A40] shadow-lg hover:border-[#D49617] hover:text-[#E5AF37] transition-colors flex items-center justify-center"
+          >
+            <FacebookIcon className="w-5 h-5" />
+          </a>
+        </div>
+      )}
 
       {/* Modals & Drawers */}
       <ProductDetailModal

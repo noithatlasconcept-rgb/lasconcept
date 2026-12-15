@@ -59,10 +59,22 @@ export const BRAND_INFO = {
   logoHorizontal: `${BASE}assets/aistudio/Watermark_02_25366663.png`,
   workshopAddress: 'Khu đô thị 1A, Phường Điện Bàn Đông, TP. Đà Nẵng',
   email: 'noithatlasconcept@gmail.com',
+  facebookUrl: 'https://www.facebook.com/LasConcept',
+  facebookLabel: 'fb.com/LasConcept',
   workingHours: '08:00 – 19:00 (Thứ 2 – Chủ nhật)',
   hotlines: [
-    { name: 'Mr. Khiêm', phone: '0934 895 073', tel: '0934895073' },
-    { name: 'Mr. Đạt', phone: '0935 378 926', tel: '0935378926' },
+    {
+      name: 'Mr. Khiêm',
+      phone: '0934 895 073',
+      tel: '0934895073',
+      zaloUrl: 'https://zalo.me/0934895073',
+    },
+    {
+      name: 'Mr. Đạt',
+      phone: '0935 378 926',
+      tel: '0935378926',
+      zaloUrl: 'https://zalo.me/0935378926',
+    },
   ],
 } as const;
 
