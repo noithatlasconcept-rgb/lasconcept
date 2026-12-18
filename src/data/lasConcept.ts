@@ -16,9 +16,9 @@ import tuTiviVaroWhiteOakImg from '../assets/images/tu_tivi_varo_white_oak_17973
 import tuTiviVaroWalnutImg from '../assets/images/tu_tivi_varo_walnut_1797325457679.jpg';
 import tuAoVeraWhiteOakImg from '../assets/images/tu_ao_vera_white_oak_1797325459661.jpg';
 import tuAoVeraWalnutImg from '../assets/images/tu_ao_vera_walnut_1797325459504.jpg';
-import comboMoodboardBedroomImg from '../assets/images/combo_moodboard_bedroom_1797326673092.jpg';
-import comboMoodboardLivingImg from '../assets/images/combo_moodboard_living_1797326678475.jpg';
-import comboMoodboardApartmentImg from '../assets/images/combo_moodboard_apartment_1797326673828.jpg';
+import comboMoodboardBedroomImg from '../assets/images/combo_bedroom_clean_1797591326806.jpg';
+import comboMoodboardLivingImg from '../assets/images/combo_living_clean_1797591329287.jpg';
+import comboMoodboardApartmentImg from '../assets/images/combo_apartment_clean_1797591328444.jpg';
 
 export type ProductCategory =
   | 'Tủ áo'
@@ -307,7 +307,7 @@ export const ROOM_COMBOS: RoomCombo[] = [
     leadTime: 'Lắp đặt trọn gói 3–5 ngày',
     image: comboMoodboardBedroomImg,
     imageAlt:
-      'Moodboard phối cảnh Combo Phòng Ngủ Cơ Bản LAS Concept gồm giường Nord 160, tủ áo Solis 180, tab Kanso 45 và mẫu vật liệu gỗ sồi trắng mờ',
+      'Moodboard Combo Phòng Ngủ Cơ Bản LAS Concept gồm 01 giường Nord 160, 01 tủ áo Solis 180 và 02 tab đầu giường Kanso 45',
   },
   {
     id: 'combo-phong-khach-sanh',
@@ -319,7 +319,7 @@ export const ROOM_COMBOS: RoomCombo[] = [
     leadTime: 'Giao lắp trong 3 ngày',
     image: comboMoodboardLivingImg,
     imageAlt:
-      'Moodboard phối cảnh Combo Phòng Khách & Sảnh LAS Concept gồm tủ tivi Varo 180, tủ giày Lino 80 và bảng vật liệu sồi phối xám đá',
+      'Moodboard Combo Phòng Khách & Sảnh LAS Concept gồm 01 tủ tivi Varo 180 và 01 tủ giày Lino 80',
   },
   {
     id: 'combo-can-ho-tron-goi',
@@ -337,7 +337,7 @@ export const ROOM_COMBOS: RoomCombo[] = [
     leadTime: 'Miễn phí đo đạc & lắp đặt',
     image: comboMoodboardApartmentImg,
     imageAlt:
-      'Moodboard phối cảnh Combo Căn Hộ 1PN Đồng Bộ LAS Concept trọn bộ 5 sản phẩm nội thất gỗ công nghiệp cùng bảng vật liệu Melamine',
+      'Moodboard Combo Căn Hộ 1PN Đồng Bộ LAS Concept trọn bộ 5 sản phẩm: tủ áo Solis 180, giường Nord 160, tab Kanso 45, tủ giày Lino 80 và tủ tivi Varo 180',
   },
 ];
 
